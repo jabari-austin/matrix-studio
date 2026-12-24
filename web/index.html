@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Studio</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/matrix-180.png">
+<meta name="theme-color" content="#151719">
+<link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="bar"><img class="logo" src="/matrix-led.svg" width="46" height="46" alt=""><strong>Matrix Studio</strong><span class="tag">ZERO W</span><span id="connection">Connecting</span><button id="logout" title="Forget access key">Lock</button></div></header>
+<main hidden>
+<div class="title"><div><small>DISPLAY 01</small><h1>Studio</h1></div>
+<div class="actions"><span id="dirty">Saved</span><button id="undo">Revert</button><button id="apply" class="primary">Apply changes</button></div></div>
+<div class="grid">
+<aside>
+<section class="device">
+<div class="horizontal"><b id="source">Live output</b><button id="follow">View live</button></div>
+<div class="stage"><canvas id="panel" width="256" height="512"></canvas></div>
+<div class="horizontal"><strong id="now">Waiting for panel</strong><code id="size"></code></div>
+<div class="transport"><button id="back" aria-label="Previous screen">◀</button><button id="hold">Pin screen</button><button id="next" aria-label="Next screen">▶</button><button id="blank">Blank</button></div>
+<p id="notice"></p></section>
+<section class="health"><small>DEVICE HEALTH</small><div id="metrics"></div><p id="weather"></p><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo ↗</a></section>
+</aside>
+<article>
+<nav><button data-tab="list" class="selected">Playlist</button><button data-tab="setup">Display</button><button data-tab="help">Help</button></nav>
+<section id="list">
+<div class="horizontal"><div><h2>Screen rotation</h2><p id="total"></p></div><button class="accent" id="add">＋ New screen</button></div>
+<div id="rows"></div>
+<p>Drag the grip or use the arrows to reorder. Select a title to preview it.</p>
+</section>
+<section id="setup" hidden>
+<h2>Brightness</h2><p>Uses the local clock on your Pi. Start low when testing the panel.</p>
+<div id="levels"></div>
+<h2>Orientation</h2><p>Where does the panel’s original top edge point? Your vertical mount uses Right.</p>
+<div id="angles"></div><p id="orientation"></p>
+<details><summary>Optional motion sensor</summary><p id="sensor"></p><p>Mount the sensor parallel to the display. Hold the panel upright in its original portrait pose with the native top pointing right. Capture that pose, then turn the whole panel clockwise one quarter turn and capture again.</p>
+<button id="calA">1 · Capture right</button> <button id="calB">2 · Capture down</button>
+<label><input type="checkbox" id="auto"> Follow the sensor</label></details>
+</section>
+<section id="help" hidden>
+<h2>Studio basics</h2>
+<h3>Preview first</h3><p>Select a title or create a screen. Preview shows a draft. View live follows the last frame the Pi sent, before brightness scaling. Apply changes saves the whole draft.</p>
+<h3>Playback</h3><p>Pin screen, the arrows and Blank act immediately on saved screens. Resume cycles from the pinned item. Blank keeps the program running. Save or revert pending edits first.</p>
+<h3>Customize</h3><p>Screen times are seconds. Toggle off to keep a screen without showing it. New cards use the tiny uppercase font. Use scrolling text for longer messages. Pixel art accepts still PNG, JPEG and WebP. Upload two versions for an exact fit, or one to fit both shapes.</p>
+<h3>Connection</h3><p>Use only on a trusted home network. Lock removes this browser’s saved access key. On the Pi, run <code>sudo cat /etc/matrix-studio.key</code> to read your key. To start a stopped display with the hardware ready, use <code>sudo systemctl start matrix-display</code>.</p>
+</section>
+</article>
+</div></main>
+<dialog id="auth"><form id="login"><img class="unlock-logo" src="/matrix-led.svg" width="88" height="88" alt=""><small>LOCAL CONNECTION</small><h2>Unlock Matrix Studio</h2><p>Enter the access key from your Pi or private access file.</p><label>Access key<input id="secret" type="password" required></label><p id="authError"></p><button class="primary">Unlock</button></form></dialog>
+<dialog id="editor"><form id="form">
+<div class="horizontal"><h2 id="editTitle">New screen</h2><button type="button" id="cancel">Close</button></div>
+<label>Template<select id="kind"><option value="card">Text card</option><option value="ticker">Scrolling message</option><option value="countdown">Countdown</option><option value="art">Pixel art</option></select></label>
+<div class="pair"><label>Screen name<input id="name" maxlength="32" required></label><label>Seconds<input id="duration" type="number" min="1" max="3600" required></label></div>
+<label id="lineLabel">Main text<input id="line" maxlength="8"></label>
+<label id="captionLabel">Second line<input id="caption" maxlength="8"></label>
+<label id="dateLabel">Target date<input id="date" type="date"></label>
+<div class="pair" id="colors"><label>Text<input type="color" id="ink"></label><label>Background<input type="color" id="bg"></label></div>
+<div id="artFields"><p>Still images up to 5 MB. Fit preserves the entire image. Use a transparent PNG for a clean black background.</p>
+<label>Portrait · 32 × 64<input type="file" id="tall" accept="image/png,image/jpeg,image/webp"></label>
+<label>Landscape · 64 × 32<input type="file" id="wide" accept="image/png,image/jpeg,image/webp"></label><p id="assets"></p></div>
+<button type="button" id="remove">Remove screen</button><p id="editorNote"></p><button class="primary" id="commit">Preview in playlist</button>
+</form></dialog>
+<div id="toast" role="status" hidden></div></body></html>
+

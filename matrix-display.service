@@ -1,0 +1,19 @@
+[Unit]
+Description=Portrait RGB matrix on Seengreat HUB75
+After=systemd-modules-load.service sound.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/matrix-display
+RuntimeDirectory=matrix-display
+ExecStartPre=/bin/sh /opt/matrix-display/audio.sh prepare
+ExecStart=/usr/bin/python3 -EsBu /opt/matrix-display/player.py
+ExecStopPost=/bin/sh /opt/matrix-display/audio.sh restore
+Restart=no
+RestartSec=8
+TimeoutStopSec=12
+
+[Install]
+WantedBy=multi-user.target

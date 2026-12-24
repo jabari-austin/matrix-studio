@@ -1,0 +1,20 @@
+[Unit]
+Description=Optional gravity sensor for Matrix Studio
+ConditionPathExists=/dev/i2c-1
+
+[Service]
+User=matrix-studio
+SupplementaryGroups=i2c
+RuntimeDirectory=matrix-imu
+WorkingDirectory=/opt/matrix-display
+ExecStart=/usr/bin/python3 -EsBu /opt/matrix-display/orientation.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+DevicePolicy=closed
+DeviceAllow=/dev/i2c-1 rw
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

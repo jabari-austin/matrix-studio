@@ -1,0 +1,25 @@
+[Unit]
+Description=Matrix Studio LAN dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=matrix-studio
+WorkingDirectory=/opt/matrix-display
+StateDirectory=matrix-studio
+StateDirectoryMode=0755
+LoadCredential=access.key:/etc/matrix-studio.key
+ExecStart=/usr/bin/python3 -EsBu /opt/matrix-display/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+MemoryMax=90M
+RestrictAddressFamilies=AF_INET AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

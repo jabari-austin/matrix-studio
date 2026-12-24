@@ -1,0 +1,26 @@
+[panel]
+day_percent = 20
+night_percent = 5
+dim_at = "22:00"
+brighten_at = "07:00"
+gpio_slowdown = 4
+# Built with DISABLE_BUSY_WAITING so the single CPU can sleep between refreshes.
+refresh_hz = 100
+
+[weather]
+# Baltimore, Maryland. The panel clock uses the Raspberry Pi's local time.
+latitude = 39.29
+longitude = -76.61
+timezone = "America/New_York"
+
+# Display order and duration in seconds. Remove a line to hide a screen.
+[playlist]
+clock = 15
+weather = 4
+forecast = 5
+month = 3
+week = 3
+day_of_year = 4
+sunlight = 4
+analog = 15
+

@@ -1,0 +1,8 @@
+# The Pi needs Unix line endings, even when this is checked out on Windows.
+* text=auto eol=lf
+*.so binary
+*.so.* binary
+*.rgbz binary
+*.ico binary
+*.png binary
+*.gif binary

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Private to one installation. Never commit these.
+*.key
+Open-Matrix-Studio.html
+studio-data.tgz
+program.json
+settings.local.toml
