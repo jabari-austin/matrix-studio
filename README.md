@@ -33,7 +33,7 @@ Connect over SSH as `matrix`, then run:
 ```sh
 sudo apt-get update
 sudo apt install -y git python3-pil
-git clone <this repository's address> matrix-studio
+git clone https://github.com/jabari-austin/matrix-studio matrix-studio
 cd matrix-studio
 bash restore.sh
 ```
