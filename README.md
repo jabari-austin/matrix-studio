@@ -31,6 +31,7 @@ The bundled driver was compiled for one setup, so these need to match:
 Connect over SSH as `matrix`, then run:
 
 ```sh
+sudo apt-get update
 sudo apt install -y git python3-pil
 git clone <this repository's address> matrix-studio
 cd matrix-studio
